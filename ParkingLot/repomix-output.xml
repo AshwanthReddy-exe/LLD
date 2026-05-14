@@ -1,0 +1,1119 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.settings/
+  org.eclipse.buildship.core.prefs
+bin/
+  main/
+    com/
+      parkinglot/
+        entity/
+          ParkingSpot.class
+          Ticket.class
+          Vehicle.class
+        enums/
+          VehicleType.class
+        factory/
+          ParkingSpotManagerFactory.class
+        manager/
+          FourWheelerManager.class
+          ParkingSpotManager.class
+          TwoWheelerManager.class
+        service/
+          EntranceGate.class
+        strategy/
+          FirstAvailableLookupStrategy.class
+          ParkingSpotLookupStrategy.class
+        Main.class
+gradle/
+  wrapper/
+    gradle-wrapper.jar
+    gradle-wrapper.properties
+src/
+  main/
+    java/
+      com/
+        parkinglot/
+          entity/
+            ParkingSpot.java
+            Ticket.java
+            Vehicle.java
+          enums/
+            VehicleType.java
+          factory/
+            ParkingSpotManagerFactory.java
+          manager/
+            FourWheelerManager.java
+            ParkingSpotManager.java
+            TwoWheelerManager.java
+          service/
+            EntranceGate.java
+          strategy/
+            FirstAvailableLookupStrategy.java
+            ParkingSpotLookupStrategy.java
+          Main.java
+.classpath
+.project
+build.gradle
+gradlew
+gradlew.bat
+ProblemStatement.txt
+README.md
+settings.gradle
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".settings/org.eclipse.buildship.core.prefs">
+arguments=--init-script /home/spiderman/.cache/nvim/jdtls/ParkingLot/config/org.eclipse.osgi/58/0/.cp/gradle/init/init.gradle
+auto.sync=false
+build.scans.enabled=false
+connection.gradle.distribution=GRADLE_DISTRIBUTION(WRAPPER)
+connection.project.dir=
+eclipse.preferences.version=1
+gradle.user.home=
+java.home=/home/spiderman/.local/share/mise/installs/java/21.0.2
+jvm.arguments=
+offline.mode=false
+override.workspace.settings=true
+show.console.view=true
+show.executions.view=true
+</file>
+
+<file path="gradle/wrapper/gradle-wrapper.properties">
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+networkTimeout=10000
+validateDistributionUrl=true
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+</file>
+
+<file path="src/main/java/com/parkinglot/entity/ParkingSpot.java">
+package com.parkinglot.entity;
+
+public class ParkingSpot {
+
+  private final String spotId;
+  private boolean isFree = true;
+
+  public ParkingSpot(String spotId) {
+    this.spotId = spotId;
+  }
+
+  public boolean isSpotFree() {
+    return isFree;
+  }
+
+  public void occupySpot() {
+    isFree = false;
+  }
+
+  public void releaseSpot() {
+    isFree = true;
+  }
+
+  public String getSpotId() {
+    return spotId;
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/entity/Ticket.java">
+package com.parkinglot.entity;
+
+import java.time.LocalDateTime;
+
+public class Ticket {
+
+  private final Vehicle vehicle;
+  private final ParkingSpot spot;
+  private final LocalDateTime entryTime;
+
+  public Ticket(Vehicle vehicle,
+      ParkingSpot spot) {
+    this.vehicle = vehicle;
+    this.spot = spot;
+    this.entryTime = LocalDateTime.now();
+  }
+
+  public Vehicle getVehicle() {
+    return vehicle;
+  }
+
+  public ParkingSpot getSpot() {
+    return spot;
+  }
+
+  public LocalDateTime getEntryTime() {
+    return entryTime;
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/entity/Vehicle.java">
+package com.parkinglot.entity;
+
+import com.parkinglot.enums.VehicleType;
+
+public class Vehicle {
+  private String vehicleNumber;
+  private VehicleType vehicleType;
+
+  public Vehicle(String vehicleNumber, VehicleType vehicleType) {
+    this.vehicleNumber = vehicleNumber;
+    this.vehicleType = vehicleType;
+  }
+
+  public String getVehicleNumber() {
+    return vehicleNumber;
+  }
+
+  public VehicleType getVehicleType() {
+    return vehicleType;
+  }
+
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/enums/VehicleType.java">
+package com.parkinglot.enums;
+
+public enum VehicleType {
+  TWO_WHEELER,
+  FOUR_WHEELER
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/factory/ParkingSpotManagerFactory.java">
+package com.parkinglot.factory;
+
+import com.parkinglot.entity.Vehicle;
+import com.parkinglot.enums.VehicleType;
+import com.parkinglot.manager.ParkingSpotManager;
+
+public class ParkingSpotManagerFactory {
+
+  private ParkingSpotManager twoManager;
+  private ParkingSpotManager fourManager;
+
+  public ParkingSpotManagerFactory(
+      ParkingSpotManager twoManager,
+      ParkingSpotManager fourManager) {
+
+    this.twoManager = twoManager;
+    this.fourManager = fourManager;
+  }
+
+  public ParkingSpotManager getManager(Vehicle vehicle) {
+
+    if (vehicle.getVehicleType() == VehicleType.TWO_WHEELER) {
+      return twoManager;
+    }
+
+    return fourManager;
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/manager/FourWheelerManager.java">
+package com.parkinglot.manager;
+
+import com.parkinglot.entity.ParkingSpot;
+import com.parkinglot.strategy.ParkingSpotLookupStrategy;
+import java.util.List;
+
+public class FourWheelerManager extends ParkingSpotManager {
+  public FourWheelerManager(List<ParkingSpot> spots, ParkingSpotLookupStrategy strategy) {
+    super(spots, strategy);
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/manager/ParkingSpotManager.java">
+package com.parkinglot.manager;
+
+import com.parkinglot.entity.ParkingSpot;
+import com.parkinglot.strategy.ParkingSpotLookupStrategy;
+import java.util.List;
+
+public class ParkingSpotManager {
+  private List<ParkingSpot> spots;
+  private ParkingSpotLookupStrategy parkingSpotLookupStrategy;
+
+  protected ParkingSpotManager(List<ParkingSpot> spots, ParkingSpotLookupStrategy parkingSpotLookupStrategy) {
+    this.spots = spots;
+    this.parkingSpotLookupStrategy = parkingSpotLookupStrategy;
+  }
+
+  public ParkingSpot allocateSpot() {
+    ParkingSpot spot = parkingSpotLookupStrategy.selectSpot(spots);
+
+    if (spot == null) {
+      return null;
+    }
+
+    spot.occupySpot();
+    return spot;
+  }
+
+  public void releaseSpot(ParkingSpot spot) {
+    spot.releaseSpot();
+  }
+
+  public boolean hasFreeSpot() {
+    return spots.stream().anyMatch(ParkingSpot::isSpotFree);
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/manager/TwoWheelerManager.java">
+package com.parkinglot.manager;
+
+import com.parkinglot.entity.ParkingSpot;
+import com.parkinglot.strategy.ParkingSpotLookupStrategy;
+import java.util.List;
+
+public class TwoWheelerManager extends ParkingSpotManager {
+
+  public TwoWheelerManager(List<ParkingSpot> spots, ParkingSpotLookupStrategy strategy) {
+    super(spots, strategy);
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/service/EntranceGate.java">
+package com.parkinglot.service;
+
+import com.parkinglot.entity.Vehicle;
+import com.parkinglot.entity.ParkingSpot;
+import com.parkinglot.entity.Ticket;
+import com.parkinglot.factory.ParkingSpotManagerFactory;
+import com.parkinglot.manager.ParkingSpotManager;
+
+public class EntranceGate {
+
+  private ParkingSpotManagerFactory factory;
+
+  public EntranceGate(ParkingSpotManagerFactory factory) {
+    this.factory = factory;
+  }
+
+  public Ticket enter(Vehicle vehicle) {
+
+    ParkingSpotManager manager = factory.getManager(vehicle);
+
+    ParkingSpot spot = manager.allocateSpot();
+
+    if (spot == null) {
+      return null;
+    }
+
+    return new Ticket(vehicle, spot);
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/strategy/FirstAvailableLookupStrategy.java">
+package com.parkinglot.strategy;
+
+import com.parkinglot.entity.ParkingSpot;
+import java.util.List;
+
+public class FirstAvailableLookupStrategy implements ParkingSpotLookupStrategy {
+
+  @Override
+  public ParkingSpot selectSpot(List<ParkingSpot> spots) {
+    for (ParkingSpot spot : spots) {
+      if (spot.isSpotFree()) {
+        return spot;
+      }
+    }
+    return null;
+  }
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/strategy/ParkingSpotLookupStrategy.java">
+package com.parkinglot.strategy;
+
+import com.parkinglot.entity.ParkingSpot;
+import java.util.List;
+
+public interface ParkingSpotLookupStrategy {
+
+  ParkingSpot selectSpot(List<ParkingSpot> spots);
+}
+</file>
+
+<file path="src/main/java/com/parkinglot/Main.java">
+package com.parkinglot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.parkinglot.entity.Vehicle;
+import com.parkinglot.entity.ParkingSpot;
+import com.parkinglot.entity.Ticket;
+import com.parkinglot.enums.VehicleType;
+import com.parkinglot.strategy.FirstAvailableLookupStrategy;
+import com.parkinglot.strategy.ParkingSpotLookupStrategy;
+import com.parkinglot.manager.ParkingSpotManager;
+import com.parkinglot.manager.TwoWheelerManager;
+import com.parkinglot.manager.FourWheelerManager;
+import com.parkinglot.factory.ParkingSpotManagerFactory;
+import com.parkinglot.service.EntranceGate;
+
+public class Main {
+
+  public static void main(String[] args) {
+
+    // =========================
+    // CREATE PARKING SPOTS
+    // =========================
+
+    List<ParkingSpot> twoWheelerSpots = new ArrayList<>();
+    twoWheelerSpots.add(new ParkingSpot("B1"));
+    twoWheelerSpots.add(new ParkingSpot("B2"));
+
+    List<ParkingSpot> fourWheelerSpots = new ArrayList<>();
+    fourWheelerSpots.add(new ParkingSpot("C1"));
+    fourWheelerSpots.add(new ParkingSpot("C2"));
+
+    // =========================
+    // CREATE STRATEGY
+    // =========================
+
+    ParkingSpotLookupStrategy strategy = new FirstAvailableLookupStrategy();
+
+    // =========================
+    // CREATE MANAGERS
+    // =========================
+
+    ParkingSpotManager twoManager = new TwoWheelerManager(
+        twoWheelerSpots,
+        strategy);
+
+    ParkingSpotManager fourManager = new FourWheelerManager(
+        fourWheelerSpots,
+        strategy);
+
+    // =========================
+    // CREATE FACTORY
+    // =========================
+
+    ParkingSpotManagerFactory factory = new ParkingSpotManagerFactory(
+        twoManager,
+        fourManager);
+
+    // =========================
+    // CREATE ENTRANCE GATE
+    // =========================
+
+    EntranceGate gate = new EntranceGate(factory);
+
+    // =========================
+    // CREATE VEHICLES
+    // =========================
+
+    Vehicle bike1 = new Vehicle(
+        "TS09AB1234",
+        VehicleType.TWO_WHEELER);
+
+    Vehicle car1 = new Vehicle(
+        "TS10XY5678",
+        VehicleType.FOUR_WHEELER);
+
+    // =========================
+    // ENTER VEHICLES
+    // =========================
+
+    Ticket bikeTicket = gate.enter(bike1);
+
+    if (bikeTicket != null) {
+      System.out.println("Bike Parked!");
+      System.out.println(
+          "Spot: " +
+              bikeTicket.getSpot().getSpotId());
+    } else {
+      System.out.println("No spot for bike");
+    }
+
+    System.out.println();
+
+    Ticket carTicket = gate.enter(car1);
+
+    if (carTicket != null) {
+      System.out.println("Car Parked!");
+      System.out.println(
+          "Spot: " +
+              carTicket.getSpot().getSpotId());
+    } else {
+      System.out.println("No spot for car");
+    }
+  }
+}
+</file>
+
+<file path=".classpath">
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" output="bin/main" path="src/main/java">
+		<attributes>
+			<attribute name="gradle_scope" value="main"/>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-21/"/>
+	<classpathentry kind="con" path="org.eclipse.buildship.core.gradleclasspathcontainer"/>
+	<classpathentry kind="output" path="bin/default"/>
+</classpath>
+</file>
+
+<file path=".project">
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>parking-lot-ParkingLot</name>
+	<comment>Project ParkingLot created by Buildship.</comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+		<buildCommand>
+			<name>org.eclipse.buildship.core.gradleprojectbuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
+		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
+	</natures>
+	<filteredResources>
+		<filter>
+			<id>1778665102899</id>
+			<name></name>
+			<type>30</type>
+			<matcher>
+				<id>org.eclipse.core.resources.regexFilterMatcher</id>
+				<arguments>node_modules|\.git|__CREATED_BY_JAVA_LANGUAGE_SERVER__</arguments>
+			</matcher>
+		</filter>
+	</filteredResources>
+</projectDescription>
+</file>
+
+<file path="build.gradle">
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.parkinglot'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'com.parkinglot.Main'
+}
+
+repositories {
+    mavenCentral()
+}
+</file>
+
+<file path="gradlew">
+#!/bin/sh
+
+#
+# Copyright © 2015 the original authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+##############################################################################
+#
+#   Gradle start up script for POSIX generated by Gradle.
+#
+#   Important for running:
+#
+#   (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
+#       noncompliant, but you have some other compliant shell such as ksh or
+#       bash, then to run this script, type that shell name before the whole
+#       command line, like:
+#
+#           ksh Gradle
+#
+#       Busybox and similar reduced shells will NOT work, because this script
+#       requires all of these POSIX shell features:
+#         * functions;
+#         * expansions «$var», «${var}», «${var:-default}», «${var+SET}»,
+#           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
+#         * compound commands having a testable exit status, especially «case»;
+#         * various built-in commands including «command», «set», and «ulimit».
+#
+#   Important for patching:
+#
+#   (2) This script targets any POSIX shell, so it avoids extensions provided
+#       by Bash, Ksh, etc; in particular arrays are avoided.
+#
+#       The "traditional" practice of packing multiple parameters into a
+#       space-separated string is a well documented source of bugs and security
+#       problems, so this is (mostly) avoided, by progressively accumulating
+#       options in "$@", and eventually passing that to Java.
+#
+#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
+#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
+#       see the in-line comments for details.
+#
+#       There are tweaks for specific operating systems such as AIX, CygWin,
+#       Darwin, MinGW, and NonStop.
+#
+#   (3) This script is generated from the Groovy template
+#       https://github.com/gradle/gradle/blob/HEAD/platforms/jvm/plugins-application/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
+#       within the Gradle project.
+#
+#       You can find Gradle at https://github.com/gradle/gradle/.
+#
+##############################################################################
+
+# Attempt to set APP_HOME
+
+# Resolve links: $0 may be a link
+app_path=$0
+
+# Need this for daisy-chained symlinks.
+while
+    APP_HOME=${app_path%"${app_path##*/}"}  # leaves a trailing /; empty if no leading path
+    [ -h "$app_path" ]
+do
+    ls=$( ls -ld "$app_path" )
+    link=${ls#*' -> '}
+    case $link in             #(
+      /*)   app_path=$link ;; #(
+      *)    app_path=$APP_HOME$link ;;
+    esac
+done
+
+# This is normally unused
+# shellcheck disable=SC2034
+APP_BASE_NAME=${0##*/}
+# Discard cd standard output in case $CDPATH is set (https://github.com/gradle/gradle/issues/25036)
+APP_HOME=$( cd -P "${APP_HOME:-./}" > /dev/null && printf '%s\n' "$PWD" ) || exit
+
+# Use the maximum available, or set MAX_FD != -1 to use that value.
+MAX_FD=maximum
+
+warn () {
+    echo "$*"
+} >&2
+
+die () {
+    echo
+    echo "$*"
+    echo
+    exit 1
+} >&2
+
+# OS specific support (must be 'true' or 'false').
+cygwin=false
+msys=false
+darwin=false
+nonstop=false
+case "$( uname )" in                #(
+  CYGWIN* )         cygwin=true  ;; #(
+  Darwin* )         darwin=true  ;; #(
+  MSYS* | MINGW* )  msys=true    ;; #(
+  NONSTOP* )        nonstop=true ;;
+esac
+
+
+
+# Determine the Java command to use to start the JVM.
+if [ -n "$JAVA_HOME" ] ; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
+        # IBM's JDK on AIX uses strange locations for the executables
+        JAVACMD=$JAVA_HOME/jre/sh/java
+    else
+        JAVACMD=$JAVA_HOME/bin/java
+    fi
+    if [ ! -x "$JAVACMD" ] ; then
+        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+    fi
+else
+    JAVACMD=java
+    if ! command -v java >/dev/null 2>&1
+    then
+        die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+    fi
+fi
+
+# Increase the maximum file descriptors if we can.
+if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
+    case $MAX_FD in #(
+      max*)
+        # In POSIX sh, ulimit -H is undefined. That's why the result is checked to see if it worked.
+        # shellcheck disable=SC2039,SC3045
+        MAX_FD=$( ulimit -H -n ) ||
+            warn "Could not query maximum file descriptor limit"
+    esac
+    case $MAX_FD in  #(
+      '' | soft) :;; #(
+      *)
+        # In POSIX sh, ulimit -n is undefined. That's why the result is checked to see if it worked.
+        # shellcheck disable=SC2039,SC3045
+        ulimit -n "$MAX_FD" ||
+            warn "Could not set maximum file descriptor limit to $MAX_FD"
+    esac
+fi
+
+# Collect all arguments for the java command, stacking in reverse order:
+#   * args from the command line
+#   * the main class name
+#   * -classpath
+#   * -D...appname settings
+#   * --module-path (only if needed)
+#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
+
+# For Cygwin or MSYS, switch paths to Windows format before running java
+if "$cygwin" || "$msys" ; then
+    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
+
+    JAVACMD=$( cygpath --unix "$JAVACMD" )
+
+    # Now convert the arguments - kludge to limit ourselves to /bin/sh
+    for arg do
+        if
+            case $arg in                                #(
+              -*)   false ;;                            # don't mess with options #(
+              /?*)  t=${arg#/} t=/${t%%/*}              # looks like a POSIX filepath
+                    [ -e "$t" ] ;;                      #(
+              *)    false ;;
+            esac
+        then
+            arg=$( cygpath --path --ignore --mixed "$arg" )
+        fi
+        # Roll the args list around exactly as many times as the number of
+        # args, so each arg winds up back in the position where it started, but
+        # possibly modified.
+        #
+        # NB: a `for` loop captures its iteration list before it begins, so
+        # changing the positional parameters here affects neither the number of
+        # iterations, nor the values presented in `arg`.
+        shift                   # remove old arg
+        set -- "$@" "$arg"      # push replacement arg
+    done
+fi
+
+
+# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+
+# Collect all arguments for the java command:
+#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and optsEnvironmentVar are not allowed to contain shell fragments,
+#     and any embedded shellness will be escaped.
+#   * For example: A user cannot expect ${Hostname} to be expanded, as it is an environment variable and will be
+#     treated as '${Hostname}' itself on the command line.
+
+set -- \
+        "-Dorg.gradle.appname=$APP_BASE_NAME" \
+        -jar "$APP_HOME/gradle/wrapper/gradle-wrapper.jar" \
+        "$@"
+
+# Stop when "xargs" is not available.
+if ! command -v xargs >/dev/null 2>&1
+then
+    die "xargs is not available"
+fi
+
+# Use "xargs" to parse quoted args.
+#
+# With -n1 it outputs one arg per line, with the quotes and backslashes removed.
+#
+# In Bash we could simply go:
+#
+#   readarray ARGS < <( xargs -n1 <<<"$var" ) &&
+#   set -- "${ARGS[@]}" "$@"
+#
+# but POSIX shell has neither arrays nor command substitution, so instead we
+# post-process each arg (as a line of input to sed) to backslash-escape any
+# character that might be a shell metacharacter, then use eval to reverse
+# that process (while maintaining the separation between arguments), and wrap
+# the whole thing up as a single "set" statement.
+#
+# This will of course break if any of these variables contains a newline or
+# an unmatched quote.
+#
+
+eval "set -- $(
+        printf '%s\n' "$DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS" |
+        xargs -n1 |
+        sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
+        tr '\n' ' '
+    )" '"$@"'
+
+exec "$JAVACMD" "$@"
+</file>
+
+<file path="gradlew.bat">
+@rem
+@rem Copyright 2015 the original author or authors.
+@rem
+@rem Licensed under the Apache License, Version 2.0 (the "License");
+@rem you may not use this file except in compliance with the License.
+@rem You may obtain a copy of the License at
+@rem
+@rem      https://www.apache.org/licenses/LICENSE-2.0
+@rem
+@rem Unless required by applicable law or agreed to in writing, software
+@rem distributed under the License is distributed on an "AS IS" BASIS,
+@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+@rem See the License for the specific language governing permissions and
+@rem limitations under the License.
+@rem
+@rem SPDX-License-Identifier: Apache-2.0
+@rem
+
+@if "%DEBUG%"=="" @echo off
+@rem ##########################################################################
+@rem
+@rem  Gradle startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables with windows NT shell
+if "%OS%"=="Windows_NT" setlocal
+
+set DIRNAME=%~dp0
+if "%DIRNAME%"=="" set DIRNAME=.
+@rem This is normally unused
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Resolve any "." and ".." in APP_HOME to make it shorter.
+for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if %ERRORLEVEL% equ 0 goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH. 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+goto fail
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME% 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+goto fail
+
+:execute
+@rem Setup the command line
+
+
+
+@rem Execute Gradle
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
+
+:end
+@rem End local scope for the variables with windows NT shell
+if %ERRORLEVEL% equ 0 goto mainEnd
+
+:fail
+rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+rem the _cmd.exe /c_ return code!
+set EXIT_CODE=%ERRORLEVEL%
+if %EXIT_CODE% equ 0 set EXIT_CODE=1
+if not ""=="%GRADLE_EXIT_CONSOLE%" exit %EXIT_CODE%
+exit /b %EXIT_CODE%
+
+:mainEnd
+if "%OS%"=="Windows_NT" endlocal
+
+:omega
+</file>
+
+<file path="ProblemStatement.txt">
+Design and implement a Parking Lot Management System.
+
+The parking lot supports different types of vehicles:
+
+* Bike
+* Car
+* Truck
+
+The parking lot contains multiple parking floors, and each floor contains multiple parking spots.
+
+Parking spots are of different types:
+
+* Bike Spot
+* Compact Spot
+* Large Spot
+
+Rules:
+
+* Bike can park in Bike Spot, Compact Spot, or Large Spot
+* Car can park in Compact Spot or Large Spot
+* Truck can park only in Large Spot
+
+Functional Requirements:
+
+1. Vehicle Entry
+
+   * When a vehicle enters, generate a parking ticket.
+   * Assign the nearest available valid parking spot.
+
+2. Vehicle Exit
+
+   * Free the parking spot.
+   * Calculate parking fee based on vehicle type and parking duration.
+
+3. Parking Availability
+
+   * Display available spots count per floor and per vehicle type.
+
+4. Multiple Entry/Exit Gates
+
+   * Each gate should be able to issue/retrieve tickets independently.
+
+5. Parking Ticket
+
+   * Ticket should contain:
+
+     * ticket id
+     * vehicle number
+     * vehicle type
+     * entry time
+     * allocated spot
+
+6. Payment
+
+   * Support multiple payment methods:
+
+     * Cash
+     * UPI
+     * Card
+
+Non-Functional Requirements:
+
+* System should be extensible for adding:
+
+  * new vehicle types
+  * new parking spot types
+  * new pricing strategies
+* Avoid tight coupling.
+* Follow SOLID principles where appropriate.
+* Design should support concurrent vehicle entries/exits safely.
+
+Expected Deliverables:
+
+1. Class Design / UML-level thinking
+2. Proper use of:
+
+   * interfaces
+   * abstract classes
+   * composition
+   * inheritance (only where justified)
+3. Clean object-oriented implementation
+4. Demonstration through a main driver program
+5. Explain key design decisions and tradeoffs
+
+Bonus Features (Optional):
+
+* Reserved spots for VIPs
+* Electric vehicle charging spots
+* Dynamic pricing during peak hours
+* Online pre-booking of spots
+* Admin dashboard/statistics
+</file>
+
+<file path="README.md">
+# Parking Lot - Low Level Design
+
+A clean, interview-oriented Parking Lot Management System implemented in Java. Demonstrates core OOP principles, SOLID design, Strategy Pattern, and Factory Pattern.
+
+## Project Structure
+
+```
+parking-lot/
+│
+├── build.gradle                # Gradle build config (Java 21, application plugin)
+├── settings.gradle             # Project name
+├── gradlew / gradlew.bat       # Gradle wrapper (no local Gradle install needed)
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── parkinglot/
+│                   ├── Main.java                           # Driver program
+│                   │
+│                   ├── entity/                             # Domain models
+│                   │   ├── Vehicle.java
+│                   │   ├── ParkingSpot.java
+│                   │   └── Ticket.java
+│                   │
+│                   ├── enums/                              # Enumerations
+│                   │   └── VehicleType.java
+│                   │
+│                   ├── strategy/                           # Spot selection strategies
+│                   │   ├── ParkingSpotLookupStrategy.java  # Interface
+│                   │   └── FirstAvailableLookupStrategy.java
+│                   │
+│                   ├── manager/                            # Spot managers per vehicle type
+│                   │   ├── ParkingSpotManager.java         # Base class
+│                   │   ├── TwoWheelerManager.java
+│                   │   └── FourWheelerManager.java
+│                   │
+│                   ├── factory/                            # Factory for manager resolution
+│                   │   └── ParkingSpotManagerFactory.java
+│                   │
+│                   └── service/                            # Business logic / orchestration
+│                       └── EntranceGate.java
+│
+└── ProblemStatement.txt        # Original problem statement
+```
+
+## Design Patterns Used
+
+| Pattern | Where | Why |
+|---------|-------|-----|
+| **Strategy** | `ParkingSpotLookupStrategy` | Swappable spot selection algorithms |
+| **Factory** | `ParkingSpotManagerFactory` | Resolves correct manager based on vehicle type |
+| **Template Method** | `ParkingSpotManager` base class | Common allocate/release logic, subclasses for type specificity |
+
+## How to Run
+
+```bash
+# Run the application
+./gradlew run
+
+# Build only (compile + package)
+./gradlew build
+
+# Clean build artifacts
+./gradlew clean
+```
+
+**Expected Output:**
+
+```
+Bike Parked!
+Spot: B1
+
+Car Parked!
+Spot: C1
+```
+
+## Prerequisites
+
+- **Java 21** (the Gradle toolchain will auto-download it if not present)
+- No other dependencies required
+
+## IDE Setup (IntelliJ IDEA)
+
+1. Open IntelliJ IDEA
+2. **File → Open** → Select the `ParkingLot/` directory
+3. IntelliJ will auto-detect the Gradle project and import it
+4. Wait for indexing to complete
+5. Run `Main.java` directly or use the Gradle tool window
+
+## Extending the System
+
+- **New vehicle type**: Add to `VehicleType` enum, create a new manager in `manager/`, register it in the factory
+- **New spot selection strategy**: Implement `ParkingSpotLookupStrategy` interface
+- **Exit gate / payment**: Add to `service/` package
+- **Exceptions**: Create `exceptions/` package when needed
+</file>
+
+<file path="settings.gradle">
+rootProject.name = 'parking-lot'
+</file>
+
+</files>

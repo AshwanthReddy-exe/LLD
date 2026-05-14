@@ -1,0 +1,92 @@
+Design and implement a Parking Lot Management System.
+
+The parking lot supports different types of vehicles:
+
+* Bike
+* Car
+* Truck
+
+The parking lot contains multiple parking floors, and each floor contains multiple parking spots.
+
+Parking spots are of different types:
+
+* Bike Spot
+* Compact Spot
+* Large Spot
+
+Rules:
+
+* Bike can park in Bike Spot, Compact Spot, or Large Spot
+* Car can park in Compact Spot or Large Spot
+* Truck can park only in Large Spot
+
+Functional Requirements:
+
+1. Vehicle Entry
+
+   * When a vehicle enters, generate a parking ticket.
+   * Assign the nearest available valid parking spot.
+
+2. Vehicle Exit
+
+   * Free the parking spot.
+   * Calculate parking fee based on vehicle type and parking duration.
+
+3. Parking Availability
+
+   * Display available spots count per floor and per vehicle type.
+
+4. Multiple Entry/Exit Gates
+
+   * Each gate should be able to issue/retrieve tickets independently.
+
+5. Parking Ticket
+
+   * Ticket should contain:
+
+     * ticket id
+     * vehicle number
+     * vehicle type
+     * entry time
+     * allocated spot
+
+6. Payment
+
+   * Support multiple payment methods:
+
+     * Cash
+     * UPI
+     * Card
+
+Non-Functional Requirements:
+
+* System should be extensible for adding:
+
+  * new vehicle types
+  * new parking spot types
+  * new pricing strategies
+* Avoid tight coupling.
+* Follow SOLID principles where appropriate.
+* Design should support concurrent vehicle entries/exits safely.
+
+Expected Deliverables:
+
+1. Class Design / UML-level thinking
+2. Proper use of:
+
+   * interfaces
+   * abstract classes
+   * composition
+   * inheritance (only where justified)
+3. Clean object-oriented implementation
+4. Demonstration through a main driver program
+5. Explain key design decisions and tradeoffs
+
+Bonus Features (Optional):
+
+* Reserved spots for VIPs
+* Electric vehicle charging spots
+* Dynamic pricing during peak hours
+* Online pre-booking of spots
+* Admin dashboard/statistics
+
